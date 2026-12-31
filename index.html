@@ -1,33 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZOSS - Your World</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f3ef;color:#171717;font-family:Arial,sans-serif}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
 .logo{font-size:35px;font-weight:900}
-nav a{color:#171717;text-decoration:none;margin:10px;font-weight:bold}
-.hero{padding:100px 8%;background:#ddd7cc}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#171717;text-decoration:none;font-weight:bold}
+.hero{padding:90px 8%;background:#ded8ce}
 .hero h1{font-size:65px;letter-spacing:-4px;margin:15px 0}
-.hero p{font-size:18px;color:#555}
-button{background:#171717;color:white;padding:15px 25px;border:0;border-radius:30px;cursor:pointer}
+button{background:#171717;color:white;padding:13px 22px;border:0;border-radius:25px;cursor:pointer}
 section{padding:45px 7%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.card{background:#e7e2d9;padding:35px 20px;border-radius:15px}
-.card h2{font-size:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#e7e2d9;padding:25px;border-radius:16px}
+.card h2{font-size:24px}
+audio,video{width:100%;margin-top:15px}
+input{padding:13px;width:100%;max-width:400px;border:1px solid #aaa;border-radius:20px}
 footer{text-align:center;padding:30px;background:#171717;color:white}
-@media(max-width:600px){nav a{margin:4px;font-size:12px}.hero h1{font-size:45px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">ZOSS.</div>
 <nav>
 <a href="#home">Home</a>
-<a href="#explore">Explore</a>
+<a href="#music">Music</a>
+<a href="#movies">Movies</a>
 <a href="#about">About</a>
 </nav>
 </header>
@@ -36,27 +40,63 @@ footer{text-align:center;padding:30px;background:#171717;color:white}
 <p>WELCOME TO ZOSS</p>
 <h1>DISCOVER<br>MORE.</h1>
 <p>Your world. Your style. Your experience.</p>
-<a href="#explore"><button>Explore Now ↗</button></a>
+<a href="#music"><button>Explore Now ↗</button></a>
 </div>
 
-<section id="explore">
-<h1>EXPLORE YOUR WORLD.</h1>
+<section id="music">
+<h1>🎵 MUSIC WORLD</h1>
+<p>Discover your favorite sounds.</p>
 <div class="grid">
-<div class="card"><h2>🎮 Gaming</h2><p>Explore gaming worlds.</p></div>
-<div class="card"><h2>🎵 Music</h2><p>Discover new sounds.</p></div>
-<div class="card"><h2>🎬 Movies</h2><p>Discover great stories.</p></div>
-<div class="card"><h2>🌍 Discover</h2><p>Find something new.</p></div>
+<div class="card">
+<h2>🎧 ZOSS Music Player</h2>
+<p>Now playing</p>
+<audio controls>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+<p>Upload an authorized MP3 file named song.mp3 to play music.</p>
+</div>
+<div class="card">
+<h2>🔥 Discover Music</h2>
+<p>Explore new music and artists.</p>
+<a href="https://music.youtube.com/" target="_blank" rel="noopener">
+<button>Explore Music</button>
+</a>
+</div>
+</div>
+</section>
+
+<section id="movies">
+<h1>🎬 MOVIE WORLD</h1>
+<p>Welcome to your movie theater.</p>
+<div class="grid">
+<div class="card">
+<h2>🍿 ZOSS Movie Player</h2>
+<video controls>
+<source src="movie.mp4" type="video/mp4">
+</video>
+<p>Upload a video you have permission to use named movie.mp4.</p>
+</div>
+<div class="card">
+<h2>⭐ Movie Discover</h2>
+<p>Explore movie trailers.</p>
+<a href="https://www.youtube.com/results?search_query=movie+trailers" target="_blank" rel="noopener">
+<button>Watch Trailers</button>
+</a>
+</div>
 </div>
 </section>
 
 <section id="about">
 <h1>ABOUT ZOSS</h1>
-<p>Welcome to ZOSS, your place for entertainment, creativity and discovery.</p>
+<p>Welcome to ZOSS, your place for music, movies and discovery.</p>
 </section>
 
 <footer>
 <h2>ZOSS.</h2>
 <p>Your world, your way. © 2026</p>
 </footer>
+
 </body>
 </html>
+
+
