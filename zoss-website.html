@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f3ef">
+<title>ZOSS — Your world, your way</title>
+<style>
+:root{--paper:#f5f3ef;--ink:#171717;--muted:#6d6a65;--line:#dedad2;--card:#e9e5dd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{max-width:1120px;margin:auto;padding:24px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:1.8rem;font-weight:900;letter-spacing:-.09em;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav button{border:0;background:none;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0}nav button.active,nav button:hover{color:var(--ink);border-bottom:1px solid var(--ink)}
+main{max-width:1120px;margin:auto;padding:28px 6% 70px}
+.hero{min-height:390px;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:end;padding:clamp(26px,6vw,64px);background:linear-gradient(90deg,rgba(15,15,15,.75),rgba(15,15,15,.08)),url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=85') center/cover;color:white}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.88;letter-spacing:-.075em;margin:18px 0;max-width:700px}.hero p{max-width:430px;color:#eee;line-height:1.6}
+.primary{border:0;background:white;color:#171717;padding:14px 20px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:10px}.primary:hover{transform:translateY(-2px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:58px 0 20px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.06em;margin:0}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:var(--card);border-radius:18px;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:end;padding:22px;position:relative;isolation:isolate}.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.68),transparent 75%),var(--photo) center/cover;z-index:-1;transition:transform .35s}.tile:hover:before{transform:scale(1.04)}.tile h3{color:white;font-size:1.5rem;margin:0 0 5px;letter-spacing:-.04em}.tile p{color:#eee;margin:0;font-size:.9rem}.tile .tag{color:#fff;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:9px}
+.feature{margin-top:16px;padding:30px;border:1px solid var(--line);border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.feature h3{font-size:1.6rem;letter-spacing:-.05em;margin:0 0 8px}.feature p{color:var(--muted);margin:0;line-height:1.5}.arrow{font-size:1.5rem}
+.page{display:none}.page.active{display:block}.page-intro{padding:55px 0 30px}.page-intro h1{font-size:clamp(3rem,8vw,5.5rem);letter-spacing:-.08em;line-height:.9;margin:12px 0}.page-intro p{color:var(--muted);max-width:540px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:25px 6%;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:.82rem}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}nav{gap:16px}.grid{grid-template-columns:1fr}.tile{min-height:210px}.hero{min-height:420px}.feature{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="ZOSS home" onclick="showPage('home');return false">ZOSS.</a>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="gaming">Gaming</button>
+    <button data-page="music">Music</button>
+    <button data-page="movies">Movies</button>
+    <button data-page="discover">Discover</button>
+  </nav>
+</header>
+<main>
+  <section id="home" class="page active">
+    <div class="hero">
+      <div><div class="eyebrow">A place to explore</div><h1>DISCOVER<br>MORE.</h1><p>Your world of entertainment, ideas and inspiration — all in one place.</p><button class="primary" onclick="showPage('discover')">Explore ZOSS ↗</button></div>
+    </div>
+    <div class="section-head"><h2>Find your next thing.</h2><p>Choose a world to explore.</p></div>
+    <div class="grid">
+      <article class="tile" style="--photo:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80')" onclick="showPage('gaming')" role="button" tabindex="0"><span class="tag">Play</span><h3>Gaming</h3><p>Worlds worth getting lost in.</p></article>
+      <article class="tile" style="--photo:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80')" onclick="showPage('music')" role="button" tabindex="0"><span class="tag">Listen</span><h3>Music</h3><p>Find a sound for every mood.</p></article>
+      <article class="tile" style="--photo:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80')" onclick="showPage('movies')" role="button" tabindex="0"><span class="tag">Watch</span><h3>Movies</h3><p>Stories that stay with you.</p></article>
+    </div>
+    <div class="feature"><div><h3>Curiosity looks good on you.</h3><p>Take a detour, discover something new, and make ZOSS your own.</p></div><span class="arrow">↗</span></div>
+  </section>
+  <section id="gaming" class="page"><div class="page-intro"><div class="eyebrow">ZOSS / 01</div><h1>GAME<br>ON.</h1><p>Explore gaming culture, creative worlds and ideas for your next adventure.</p></div><div class="grid"><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80')"><span class="tag">Explore</span><h3>Gaming worlds</h3><p>Discover different genres and experiences.</p></article><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=80')"><span class="tag">Culture</span><h3>Gaming setup</h3><p>Ideas for a space that inspires play.</p></article><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80')"><span class="tag">Discover</span><h3>What's next</h3><p>Find a new favorite to explore.</p></article></div></section>
+  <section id="music" class="page"><div class="page-intro"><div class="eyebrow">ZOSS / 02</div><h1>FEEL THE<br>SOUND.</h1><p>From quiet moments to big energy, explore music and the stories behind it.</p></div><div class="grid"><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80')"><span class="tag">Discover</span><h3>New sounds</h3><p>Find artists and genres to explore.</p></article><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80')"><span class="tag">Create</span><h3>Behind the music</h3><p>Explore instruments and creativity.</p></article><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80')"><span class="tag">Live</span><h3>Live energy</h3><p>The atmosphere of music events.</p></article></div></section>
+  <section id="movies" class="page"><div class="page-intro"><div class="eyebrow">ZOSS / 03</div><h1>GOOD<br>STORIES.</h1><p>Step into cinema, explore genres and find stories worth talking about.</p></div><div class="grid"><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80')"><span class="tag">Cinema</span><h3>Film worlds</h3><p>Explore the art of movies.</p></article><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80')"><span class="tag">Stories</span><h3>Behind the scenes</h3><p>Discover how stories come to life.</p></article><article class="tile" style="--photo:url('https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=900&q=80')"><span class="tag">Explore</span><h3>Movie moods</h3><p>Find a genre for tonight.</p></article></div></section>
+  <section id="discover" class="page"><div class="page-intro"><div class="eyebrow">ZOSS / 04</div><h1>STAY<br>CURIOUS.</h1><p>A little inspiration goes a long way. Explore something outside your usual routine.</p></div><div class="feature"><div><h3>Make room for new ideas.</h3><p>Discover creative projects, interesting places, digital culture and fresh perspectives.</p></div><span class="arrow">✳</span></div></section>
+</main>
+<footer><strong>ZOSS.</strong><span>Your world, your way. © 2026</span></footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('.tile[role="button"]').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click()}}));
+</script>
+</body>
+</html>
